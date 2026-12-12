@@ -1,0 +1,639 @@
+{
+ "name": "npc-state-sweep",
+ "about": "The inn of each of 12 towns (vanilla interior cells): teleport, wait until the player is in that exact cell and the game reports a safe state, then sample AI state for up to 120 nearby NPCs within 6,000 game units. A refused or unfinished teleport ends the run. Teleports: use a disposable save.",
+ "preflight": {
+  "require_safe": true
+ },
+ "stop": {
+  "timeout_s": 1440
+ },
+ "steps": [
+  {
+   "mark": "npc-state-sweep: 12 locations"
+  },
+  {
+   "mark": "loc WhiterunBanneredMare"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "WhiterunBanneredMare"
+   },
+   "as": "tp0"
+  },
+  {
+   "until": {
+    "do": "get_cell_info",
+    "path": "data.editorId",
+    "equals": "WhiterunBanneredMare",
+    "every_ms": 1000,
+    "timeoutMs": 60000
+   },
+   "as": "at0"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "sleep_ms": 5000
+  },
+  {
+   "do": "get_nearby_npcs",
+   "params": {
+    "radius": 6000
+   },
+   "as": "n0",
+   "continue_on_error": true
+  },
+  {
+   "foreach": {
+    "from": "n0",
+    "path": "npcs",
+    "bind": "npc",
+    "do": "get_npc_ai_state",
+    "params": {
+     "refId": "$npc.refId"
+    },
+    "max": 120
+   },
+   "as": "ai0",
+   "continue_on_error": true
+  },
+  {
+   "mark": "loc SolitudeWinkingSkeever"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "SolitudeWinkingSkeever"
+   },
+   "as": "tp1"
+  },
+  {
+   "until": {
+    "do": "get_cell_info",
+    "path": "data.editorId",
+    "equals": "SolitudeWinkingSkeever",
+    "every_ms": 1000,
+    "timeoutMs": 60000
+   },
+   "as": "at1"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "sleep_ms": 5000
+  },
+  {
+   "do": "get_nearby_npcs",
+   "params": {
+    "radius": 6000
+   },
+   "as": "n1",
+   "continue_on_error": true
+  },
+  {
+   "foreach": {
+    "from": "n1",
+    "path": "npcs",
+    "bind": "npc",
+    "do": "get_npc_ai_state",
+    "params": {
+     "refId": "$npc.refId"
+    },
+    "max": 120
+   },
+   "as": "ai1",
+   "continue_on_error": true
+  },
+  {
+   "mark": "loc WindhelmCandlehearthHall"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "WindhelmCandlehearthHall"
+   },
+   "as": "tp2"
+  },
+  {
+   "until": {
+    "do": "get_cell_info",
+    "path": "data.editorId",
+    "equals": "WindhelmCandlehearthHall",
+    "every_ms": 1000,
+    "timeoutMs": 60000
+   },
+   "as": "at2"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "sleep_ms": 5000
+  },
+  {
+   "do": "get_nearby_npcs",
+   "params": {
+    "radius": 6000
+   },
+   "as": "n2",
+   "continue_on_error": true
+  },
+  {
+   "foreach": {
+    "from": "n2",
+    "path": "npcs",
+    "bind": "npc",
+    "do": "get_npc_ai_state",
+    "params": {
+     "refId": "$npc.refId"
+    },
+    "max": 120
+   },
+   "as": "ai2",
+   "continue_on_error": true
+  },
+  {
+   "mark": "loc RiftenBeeandBarb"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "RiftenBeeandBarb"
+   },
+   "as": "tp3"
+  },
+  {
+   "until": {
+    "do": "get_cell_info",
+    "path": "data.editorId",
+    "equals": "RiftenBeeandBarb",
+    "every_ms": 1000,
+    "timeoutMs": 60000
+   },
+   "as": "at3"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "sleep_ms": 5000
+  },
+  {
+   "do": "get_nearby_npcs",
+   "params": {
+    "radius": 6000
+   },
+   "as": "n3",
+   "continue_on_error": true
+  },
+  {
+   "foreach": {
+    "from": "n3",
+    "path": "npcs",
+    "bind": "npc",
+    "do": "get_npc_ai_state",
+    "params": {
+     "refId": "$npc.refId"
+    },
+    "max": 120
+   },
+   "as": "ai3",
+   "continue_on_error": true
+  },
+  {
+   "mark": "loc MarkarthSilverBloodInn"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "MarkarthSilverBloodInn"
+   },
+   "as": "tp4"
+  },
+  {
+   "until": {
+    "do": "get_cell_info",
+    "path": "data.editorId",
+    "equals": "MarkarthSilverBloodInn",
+    "every_ms": 1000,
+    "timeoutMs": 60000
+   },
+   "as": "at4"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "sleep_ms": 5000
+  },
+  {
+   "do": "get_nearby_npcs",
+   "params": {
+    "radius": 6000
+   },
+   "as": "n4",
+   "continue_on_error": true
+  },
+  {
+   "foreach": {
+    "from": "n4",
+    "path": "npcs",
+    "bind": "npc",
+    "do": "get_npc_ai_state",
+    "params": {
+     "refId": "$npc.refId"
+    },
+    "max": 120
+   },
+   "as": "ai4",
+   "continue_on_error": true
+  },
+  {
+   "mark": "loc FalkreathDeadMansDrink"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "FalkreathDeadMansDrink"
+   },
+   "as": "tp5"
+  },
+  {
+   "until": {
+    "do": "get_cell_info",
+    "path": "data.editorId",
+    "equals": "FalkreathDeadMansDrink",
+    "every_ms": 1000,
+    "timeoutMs": 60000
+   },
+   "as": "at5"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "sleep_ms": 5000
+  },
+  {
+   "do": "get_nearby_npcs",
+   "params": {
+    "radius": 6000
+   },
+   "as": "n5",
+   "continue_on_error": true
+  },
+  {
+   "foreach": {
+    "from": "n5",
+    "path": "npcs",
+    "bind": "npc",
+    "do": "get_npc_ai_state",
+    "params": {
+     "refId": "$npc.refId"
+    },
+    "max": 120
+   },
+   "as": "ai5",
+   "continue_on_error": true
+  },
+  {
+   "mark": "loc MorthalMoorsideInn"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "MorthalMoorsideInn"
+   },
+   "as": "tp6"
+  },
+  {
+   "until": {
+    "do": "get_cell_info",
+    "path": "data.editorId",
+    "equals": "MorthalMoorsideInn",
+    "every_ms": 1000,
+    "timeoutMs": 60000
+   },
+   "as": "at6"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "sleep_ms": 5000
+  },
+  {
+   "do": "get_nearby_npcs",
+   "params": {
+    "radius": 6000
+   },
+   "as": "n6",
+   "continue_on_error": true
+  },
+  {
+   "foreach": {
+    "from": "n6",
+    "path": "npcs",
+    "bind": "npc",
+    "do": "get_npc_ai_state",
+    "params": {
+     "refId": "$npc.refId"
+    },
+    "max": 120
+   },
+   "as": "ai6",
+   "continue_on_error": true
+  },
+  {
+   "mark": "loc DawnstarWindpeakInn"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "DawnstarWindpeakInn"
+   },
+   "as": "tp7"
+  },
+  {
+   "until": {
+    "do": "get_cell_info",
+    "path": "data.editorId",
+    "equals": "DawnstarWindpeakInn",
+    "every_ms": 1000,
+    "timeoutMs": 60000
+   },
+   "as": "at7"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "sleep_ms": 5000
+  },
+  {
+   "do": "get_nearby_npcs",
+   "params": {
+    "radius": 6000
+   },
+   "as": "n7",
+   "continue_on_error": true
+  },
+  {
+   "foreach": {
+    "from": "n7",
+    "path": "npcs",
+    "bind": "npc",
+    "do": "get_npc_ai_state",
+    "params": {
+     "refId": "$npc.refId"
+    },
+    "max": 120
+   },
+   "as": "ai7",
+   "continue_on_error": true
+  },
+  {
+   "mark": "loc WinterholdTheFrozenHearth"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "WinterholdTheFrozenHearth"
+   },
+   "as": "tp8"
+  },
+  {
+   "until": {
+    "do": "get_cell_info",
+    "path": "data.editorId",
+    "equals": "WinterholdTheFrozenHearth",
+    "every_ms": 1000,
+    "timeoutMs": 60000
+   },
+   "as": "at8"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "sleep_ms": 5000
+  },
+  {
+   "do": "get_nearby_npcs",
+   "params": {
+    "radius": 6000
+   },
+   "as": "n8",
+   "continue_on_error": true
+  },
+  {
+   "foreach": {
+    "from": "n8",
+    "path": "npcs",
+    "bind": "npc",
+    "do": "get_npc_ai_state",
+    "params": {
+     "refId": "$npc.refId"
+    },
+    "max": 120
+   },
+   "as": "ai8",
+   "continue_on_error": true
+  },
+  {
+   "mark": "loc RiverwoodSleepingGiantInn"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "RiverwoodSleepingGiantInn"
+   },
+   "as": "tp9"
+  },
+  {
+   "until": {
+    "do": "get_cell_info",
+    "path": "data.editorId",
+    "equals": "RiverwoodSleepingGiantInn",
+    "every_ms": 1000,
+    "timeoutMs": 60000
+   },
+   "as": "at9"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "sleep_ms": 5000
+  },
+  {
+   "do": "get_nearby_npcs",
+   "params": {
+    "radius": 6000
+   },
+   "as": "n9",
+   "continue_on_error": true
+  },
+  {
+   "foreach": {
+    "from": "n9",
+    "path": "npcs",
+    "bind": "npc",
+    "do": "get_npc_ai_state",
+    "params": {
+     "refId": "$npc.refId"
+    },
+    "max": 120
+   },
+   "as": "ai9",
+   "continue_on_error": true
+  },
+  {
+   "mark": "loc RoriksteadFrostfruitInn"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "RoriksteadFrostfruitInn"
+   },
+   "as": "tp10"
+  },
+  {
+   "until": {
+    "do": "get_cell_info",
+    "path": "data.editorId",
+    "equals": "RoriksteadFrostfruitInn",
+    "every_ms": 1000,
+    "timeoutMs": 60000
+   },
+   "as": "at10"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "sleep_ms": 5000
+  },
+  {
+   "do": "get_nearby_npcs",
+   "params": {
+    "radius": 6000
+   },
+   "as": "n10",
+   "continue_on_error": true
+  },
+  {
+   "foreach": {
+    "from": "n10",
+    "path": "npcs",
+    "bind": "npc",
+    "do": "get_npc_ai_state",
+    "params": {
+     "refId": "$npc.refId"
+    },
+    "max": 120
+   },
+   "as": "ai10",
+   "continue_on_error": true
+  },
+  {
+   "mark": "loc IvarsteadVilemyrInn"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "IvarsteadVilemyrInn"
+   },
+   "as": "tp11"
+  },
+  {
+   "until": {
+    "do": "get_cell_info",
+    "path": "data.editorId",
+    "equals": "IvarsteadVilemyrInn",
+    "every_ms": 1000,
+    "timeoutMs": 60000
+   },
+   "as": "at11"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "sleep_ms": 5000
+  },
+  {
+   "do": "get_nearby_npcs",
+   "params": {
+    "radius": 6000
+   },
+   "as": "n11",
+   "continue_on_error": true
+  },
+  {
+   "foreach": {
+    "from": "n11",
+    "path": "npcs",
+    "bind": "npc",
+    "do": "get_npc_ai_state",
+    "params": {
+     "refId": "$npc.refId"
+    },
+    "max": 120
+   },
+   "as": "ai11",
+   "continue_on_error": true
+  }
+ ]
+}

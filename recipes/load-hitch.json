@@ -1,0 +1,54 @@
+{
+ "name": "load-hitch",
+ "about": "Load the most recent save, wait for the load to finish and the game to report a safe state, then idle for 60 seconds. Compare the packs of two runs to see how load timing varies.",
+ "preflight": {
+  "require_safe": false
+ },
+ "steps": [
+  {
+   "mark": "start"
+  },
+  {
+   "do": "load_most_recent_save",
+   "params": {},
+   "as": "load"
+  },
+  {
+   "wait_for": {
+    "event": "menu",
+    "match": {
+     "menu": "Loading Menu",
+     "opening": false
+    },
+    "sinceSeq": "$load.seqStart",
+    "timeoutMs": 60000
+   },
+   "require": true,
+   "as": "loaded"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 30000
+   },
+   "require": true
+  },
+  {
+   "mark": "loaded and safe; idling 60 s"
+  },
+  {
+   "sleep_ms": 60000
+  },
+  {
+   "do": "get_player_info",
+   "params": {}
+  },
+  {
+   "mark": "end"
+  }
+ ],
+ "stop": {
+  "timeout_s": 300
+ },
+ "pad_s": 30
+}

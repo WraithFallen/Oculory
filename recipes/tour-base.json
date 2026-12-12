@@ -1,0 +1,44 @@
+{
+ "name": "tour-base",
+ "about": "Opening and closing for generated tours: start mark, one placeholder stop (replaced), end checks.",
+ "preflight": {
+  "require_safe": true
+ },
+ "stop": {
+  "timeout_s": 3600
+ },
+ "steps": [
+  {
+   "mark": "tour start"
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   },
+   "require": true
+  },
+  {
+   "mark": "placeholder stop"
+  },
+  {
+   "do": "teleport",
+   "params": {
+    "cellId": "RiverwoodSleepingGiantInn"
+   }
+  },
+  {
+   "wait_for": {
+    "mode": "safe",
+    "timeoutMs": 60000
+   }
+  },
+  {
+   "mark": "tour end"
+  },
+  {
+   "do": "get_player_info",
+   "params": {}
+  }
+ ]
+}
